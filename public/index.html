@@ -66,14 +66,14 @@
         function sendMessage() {
             const msgDiv = document.createElement("div");
             msgDiv.innerHTML = `<div class="ms-auto w-25 bg-primary text-white p-2 rounded-3" style="max-width:70%;">${cname.value} : ${messageInput.value}</div>`;
-            socket.emit("clientmsg", { cname: tocname.value, msg: messageInput.value })
+            socket.emit("clientmsg", { cname: tocname.value, msg: messageInput.value,rname:cname.value })
             messageInput.value = '';
             chatBox.appendChild(msgDiv);
             chatBox.scrollTop = chatBox.scrollHeight;
         }
-        socket.on("servermsg", (msg) => {
+        socket.on("servermsg", (msgobj) => {
             const smsgDiv = document.createElement("div");
-            smsgDiv.innerHTML = `<div class="me-auto w-25 bg-secondary text-light border p-2 rounded-3" style="max-width:70%;">${msg}</div>`;
+            smsgDiv.innerHTML = `<div class="me-auto w-25 bg-secondary text-light border p-2 rounded-3" style="max-width:70%;">${msgobj.cname}  : ${msgobj.msg}</div>`;
             chatBox.appendChild(smsgDiv);
             chatBox.scrollTop = chatBox.scrollHeight;
         })

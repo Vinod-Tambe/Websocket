@@ -22,7 +22,7 @@ io.on('connection',(client)=>{
        const usertoId=user.get(msgobj.cname);
        if(usertoId)
        {
-        io.to(usertoId).emit("servermsg",msgobj.msg)
+        io.to(usertoId).emit("servermsg",{msg:msgobj.msg,cname:msgobj.rname})
        }
     })
     client.on("register",(regobj)=>{
