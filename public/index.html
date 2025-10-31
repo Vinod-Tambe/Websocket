@@ -58,7 +58,7 @@
         const sendBtn = document.getElementById("sendBtn");
         const cname = document.getElementById("cname");
         const tocname = document.getElementById("tocname");
-        var socket = io("http://localhost:3000/");
+        var socket = io("https://websocket-648i.onrender.com/");
         function registerUser(){
         socket.emit("register", cname.value);
         sendBtn.disabled =false;
