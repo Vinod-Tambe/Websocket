@@ -27,7 +27,7 @@ io.on('connection',(client)=>{
     })
     client.on("register",(regobj)=>{
         user.set(regobj,client.id)
-        io.emit("servermsg",`Welcome ${regobj} Registraion successfully`)
+        io.emit("rservermsg",`Welcome ${regobj} Registraion successfully`)
     })
 })
 
