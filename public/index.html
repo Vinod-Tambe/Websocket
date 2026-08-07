@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WhatsApp Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <div>
+        <p class="brand">WhatsApp App</p>
+        <h1>Connection dashboard</h1>
+      </div>
+      <div class="status-wrap">
+        <span id="statusDot" class="dot starting" aria-hidden="true"></span>
+        <div>
+          <div id="statusLabel" class="status-label">Starting…</div>
+          <div id="statusMeta" class="status-meta">Waiting for Baileys</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="panel" id="qrPanel">
+        <h2>Scan QR code</h2>
+        <p class="hint">Open WhatsApp → Linked devices → Link a device</p>
+        <div class="qr-box" id="qrBox">
+          <div class="qr-placeholder" id="qrPlaceholder">QR will appear here</div>
+          <img id="qrImage" class="qr-image" alt="WhatsApp QR code" hidden />
+        </div>
+        <p class="error" id="statusError" hidden></p>
+      </section>
+
+      <section class="panel" id="sendPanel">
+        <h2>Send message</h2>
+        <p class="hint">Use country code without +. Example: 919876543210</p>
+        <form id="sendForm" autocomplete="off">
+          <label>
+            Phone
+            <input
+              id="phone"
+              name="phone"
+              type="tel"
+              inputmode="numeric"
+              placeholder="919876543210"
+              required
+            />
+          </label>
+          <label>
+            Message
+            <textarea
+              id="message"
+              name="message"
+              rows="5"
+              placeholder="Type your WhatsApp message…"
+              required
+            ></textarea>
+          </label>
+          <div class="actions">
+            <button type="submit" id="sendBtn" disabled>Send</button>
+            <button type="button" id="logoutBtn" class="ghost">Logout</button>
+          </div>
+          <p class="form-result" id="formResult" hidden></p>
+        </form>
+      </section>
+
+      <section class="panel wide" id="logPanel">
+        <div class="log-head">
+          <h2>Live events</h2>
+          <button type="button" id="clearLogBtn" class="ghost small">Clear</button>
+        </div>
+        <ul id="eventLog" class="event-log"></ul>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
